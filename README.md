@@ -21,6 +21,27 @@ This is an example repository with tests in the `tests/examples/` directory. To 
 
 4. Run `npm test`.
 
+### Remote Chromium with a local Qase report
+
+The [remote CDP example](./examples/remote-cdp) connects to a Chromium browser that
+is already running. It opens an isolated context, tests a synthetic page served
+through Playwright routing, and records the test steps and a screenshot.
+
+Run `npm ci`, then set `BROWSER_CDP_URL` in your environment to a browser-level
+CDP WebSocket URL. Use a dedicated test browser and keep the endpoint in a
+secret store. The [Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections)
+shows one way to obtain a hosted CDP URL.
+
+```sh
+QASE_MODE=report QASE_REPORT_CONNECTION_PATH=./build/qase-report/remote-cdp \
+  npx playwright test --config examples/remote-cdp/playwright.config.js
+```
+
+The example uses [Qase report mode](https://developers.qase.io/docs/report-mode-as-a-fallback)
+to write results and attachments to `build/qase-report/remote-cdp` locally.
+Open `report.json` to see the run summary and check the screenshot under
+`attachments/`.
+
 
 ---
 ### Frequently Asked Questions
